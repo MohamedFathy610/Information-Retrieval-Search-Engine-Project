@@ -3,6 +3,7 @@ import html
 import os
 import re
 
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -112,14 +113,18 @@ RENDERED = set()   # dataframe keys drawn in this run
 
 @st.cache_data
 def matrix_df(sig):
+    """Term-document incidence matrix, built with numpy (uint8) so it stays small even for 1000+ documents."""
     ids = list(engine.names)
-    rows = []
-    for t, postings in engine.inverted.items():
-        ps = set(postings)
-        row = {"Term": t, "DF": len(ps)}
-        row.update({f"D{i}": int(i in ps) for i in ids})
-        rows.append(row)
-    return pd.DataFrame(rows)
+    col = {d: j for j, d in enumerate(ids)}
+    terms = list(engine.inverted)
+    M = np.zeros((len(terms), len(ids)), dtype=np.uint8)
+    for r, t in enumerate(terms):
+        for d in engine.inverted[t]:
+            M[r, col[d]] = 1
+    df = pd.DataFrame(M, columns=[f"D{i}" for i in ids])
+    df.insert(0, "DF", M.sum(axis=1).astype(int))
+    df.insert(0, "Term", terms)
+    return df
 
 
 def dname(i):
