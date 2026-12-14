@@ -1,0 +1,1 @@
+Boolean retrieval combines query terms with the operators AND, OR and NOT. The engine returns every document that satisfies the logical expression. Boolean models are simple, but they do not rank the results.

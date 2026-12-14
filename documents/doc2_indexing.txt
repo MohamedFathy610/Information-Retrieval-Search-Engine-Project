@@ -1,0 +1,1 @@
+A positional index stores the positions of every term inside each document. Positional indexes make phrase queries possible, because the engine can check that the words appear next to each other. Rupert studies indexing techniques and retrieval models.

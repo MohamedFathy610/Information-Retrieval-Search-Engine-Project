@@ -1,0 +1,1 @@
+Information retrieval is the science of searching for information in documents. A search engine uses an inverted index to find the documents that contain the query terms quickly. Robert built a small search engine for his university project.

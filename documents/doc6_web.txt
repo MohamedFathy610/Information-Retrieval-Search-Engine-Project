@@ -1,0 +1,1 @@
+Web search engines crawl millions of pages, build a large index and rank the results for each query. Information about users is not needed to build the basic index of a document collection.

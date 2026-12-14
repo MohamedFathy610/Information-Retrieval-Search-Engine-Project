@@ -1,0 +1,1 @@
+Before indexing, the text is tokenized, stop words such as the and of are removed, and every word is reduced to its stem. Running, runs and runner all share the stem run. This preprocessing makes the index smaller and the search more flexible.
