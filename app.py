@@ -653,7 +653,7 @@ st.markdown("""
     <span class="ft-chip">Amr Ramadan</span>
     <span class="ft-chip">Shahd Hany</span>
   </div>
-  <div class="ft-sup">Under the supervision of Dr. Azza and Eng. Phoebe</div>
+  <div class="ft-sup">Under the supervision of Dr. Azza and Eng. Fibi</div>
 </div>
 """, unsafe_allow_html=True)
 
